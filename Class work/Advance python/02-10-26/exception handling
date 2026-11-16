@@ -1,0 +1,10 @@
+excption handling handel run time error
+
+two types of error
+1)developer error-logic
+2)runtime error- user wrong input
+there are 4 methods
+1)try       #write full code in it
+2)except    #run when try is false
+3)else      #run when try is true
+4)finally   #always run

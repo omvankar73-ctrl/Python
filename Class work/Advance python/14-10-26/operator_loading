@@ -1,0 +1,7 @@
+operator overloading when we use operator on more than one object
+
+it is also known as magical method or dunder method
+
+constructor
+
+it is automically call when object is created

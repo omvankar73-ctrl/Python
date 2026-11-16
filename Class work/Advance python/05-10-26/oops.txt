@@ -1,0 +1,34 @@
+what is oops
+it is object oriented programming system
+
+it is one type of system code
+
+right now wee have done coding in unorganized way
+
+now we will do structure coding
+
+structure-work-failure
+
+there are five pillar of oops
+
+1)class -object
+2)inheritance
+3)polymerphizam
+4)encaplusation
+5)abstraction
+
+class- it is a collection of data members and member function
+
+object-it is an instance of class use to acces all the properties of class
+
+Access specifiers
+
+1)public:accessiable to all
+2)private(__): within class
+3)protected(_):inherit first class derived
+
+
+the difference between function and member function (Method)
+
+function- it is independent it doesn't require permission
+method- it require permission from object to call

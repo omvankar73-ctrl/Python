@@ -1,0 +1,5 @@
+t=(1,2,3,"hello")
+y=list(t)
+y.append("kashish")
+t=tuple(y)
+print(t)

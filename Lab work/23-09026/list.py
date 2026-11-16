@@ -1,0 +1,10 @@
+l=[1,23.4,1,"hello",True]
+print(l)
+l.append("kashish")
+print(l)
+l.insert(3,"om")
+print(l)
+l.remove(1)
+print(l)
+l.pop(2)
+print(l)

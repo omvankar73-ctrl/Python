@@ -1,0 +1,7 @@
+list :it is a collection data type byt we can store multiple types of data in single __cpp_variable_templates
+denoted by []
+
+mutable -changes
+duplicate allows
+
+orderable

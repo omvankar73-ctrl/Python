@@ -1,0 +1,17 @@
+function: it is a block of code that we can use again and again
+Two type of function
+
+1)built in :already in python
+print,range,input
+
+2) user defined: Create
+
+4 types of user defined function
+1)function without argument and without return    #default function
+2)function with argument and without return
+3)function with argument and with return 
+4)function without argument and with return
+
+3 states
+defination: define
+call:access

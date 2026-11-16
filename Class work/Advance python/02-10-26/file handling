@@ -1,0 +1,17 @@
+file handling
+
+bank-logged entries-paper-txt
+
+data-server-fetch-txt-file handling
+
+there are three method
+1)write      create new file
+2)read       read existing file
+3)append     apppend an exixting file and create new if not existing
+
+
+3)phases
+
+1) open file
+2) context
+3)close

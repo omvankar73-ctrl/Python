@@ -1,0 +1,10 @@
+a=int(input("Enter the value of a: "))#type casting
+b=int(input("Enter the value of b: "))
+print(a)
+print(type(a))
+print(b)
+print(type(b))
+print(f"sum of {a} and {b} is {a+b}")
+print(f"subtraction of {a} and {b} is {a-b}")
+print(f"multiplication of {a} and {b} is {a*b}")
+print(f"division of {a} and {b} is {a/b}")

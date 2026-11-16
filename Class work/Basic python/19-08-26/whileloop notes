@@ -1,0 +1,21 @@
+loop
+
+condition+loop=60%
+
+it repeats - particular statement - till the condition will satisfied
+
+
+1) entry contol loop
+while,for
+
+2)exit control loop
+ do while
+
+
+3) step follow
+
+1) start      intialization
+
+2)end         condition
+
+3) increment
