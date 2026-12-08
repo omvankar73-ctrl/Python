@@ -1,0 +1,4 @@
+Manish Shah,1234567890,380015 | Reason: Invalid mobile number
+Dev Patel,9000000009,056001 | Reason: Invalid PIN code
+Nisha Mehta,12345,390001 | Reason: Invalid mobile number
+Arjun Shah,55555,056001 | Reason: Invalid mobile number, Invalid PIN code
