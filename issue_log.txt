@@ -1,0 +1,10 @@
+B01,Monsoon Mathematics,Meera Joshi,2026-08-03
+B02,Python Basics,Rahul Patel,2026-08-04
+B03,Data Structures,Aarav Shah,2026-08-05
+B04,Web Development,Neha Desai,2026-08-06
+B05,Machine Learning,Karan Mehta,2026-08-07
+B06,Database Systems,Priya Shah,2026-08-08
+B07,Django for Beginners,Dev Patel,2026-08-09
+B08,Artificial Intelligence,Riya Joshi,2026-08-10
+B09,Computer Networks,Jay Mehta,2026-08-11
+B10,Operating Systems,Anaya Shah,2026-08-12

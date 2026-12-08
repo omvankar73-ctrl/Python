@@ -1,0 +1,6 @@
+Kiran Patel,250000,10.5,36
+Rahul Shah,500000,9.5,60
+Amit Mehta,300000,0,24
+Priya Desai,400000,8.5,sixty
+Neha Joshi,200000,10.0
+Vikas Patel,150000,9.0,24

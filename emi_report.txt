@@ -1,0 +1,6 @@
+Kiran Patel: EMI = Rs. 8125.61, Total Payable = Rs. 292521.99, Total Interest = Rs. 42521.99
+Rahul Shah: EMI = Rs. 10500.93, Total Payable = Rs. 630055.84, Total Interest = Rs. 130055.84
+Zero interest rate error: Amit Mehta,300000,0,24
+Invalid number in record: Priya Desai,400000,8.5,sixty
+Missing field in record: Neha Joshi,200000,10.0
+Vikas Patel: EMI = Rs. 6852.71, Total Payable = Rs. 164465.07, Total Interest = Rs. 14465.07
