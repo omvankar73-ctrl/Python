@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile | FreshBite{% endblock %}
+{% block description %}Edit your FreshBite profile details and photo.{% endblock %}
+{% block content %}
+<main><section class="section"><div class="container"><div class="card auth-card"><div class="card__body"><span class="eyebrow">Your FreshBite</span><h1>Edit profile</h1><form class="form" method="post" action="" enctype="multipart/form-data">{% csrf_token %}<div class="form__group"><label class="form__label" for="edit-name">Name</label><input class="input" id="edit-name" name="name" type="text" value="{{ customer.name }}" autocomplete="name" required></div><div class="form__group"><label class="form__label" for="edit-phone">Phone</label><input class="input" id="edit-phone" name="phone" type="tel" value="{{ customer.phone }}" autocomplete="tel" required></div><div class="form__group"><label class="form__label" for="edit-photo">Profile photo</label><input class="input" id="edit-photo" name="photo" type="file" accept="image/*"></div><button class="button" type="submit">Save profile</button></form></div></div></div></section></main>
+{% endblock %}

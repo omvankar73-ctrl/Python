@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="{% block description %}FreshBite brings delicious food from local restaurants to your door.{% endblock %}">
+	<title>{% block title %}FreshBite{% endblock %}</title>
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	{% block extra_head %}{% endblock %}
+</head>
+<body>
+	<div data-navbar></div>
+	{% block content %}{% endblock %}
+	<div data-footer></div>
+	<script>
+		window.FRESHBITE_URLS = {
+			home: "{% url 'myapp:home' %}",
+			about: "{% url 'myapp:about' %}",
+			restaurants: "{% url 'myapp:restaurants' %}",
+			menu: "{% url 'myapp:menu' %}",
+			foodDetail: "{% url 'myapp:food_detail' %}",
+			cart: "{% url 'myapp:cart' %}",
+			checkout: "{% url 'myapp:checkout' %}",
+			login: "{% url 'myapp:login' %}",
+			register: "{% url 'myapp:register' %}",
+			profile: "{% url 'myapp:profile' %}",
+			contact: "{% url 'myapp:contact' %}"
+		};
+		window.freshbiteUrl = (name, query = {}) => {
+			const url = new URL(window.FRESHBITE_URLS[name], window.location.origin);
+			Object.entries(query).forEach(([key, value]) => url.searchParams.set(key, value));
+			return url.pathname + url.search;
+		};
+	</script>
+	<script src="{% static 'js/main.js' %}"></script>
+	{% block page_scripts %}{% endblock %}
+</body>
+</html>

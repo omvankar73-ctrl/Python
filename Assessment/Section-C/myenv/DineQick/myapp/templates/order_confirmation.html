@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmation | FreshBite{% endblock %}
+{% block description %}Order confirmation details from FreshBite.{% endblock %}
+{% block content %}
+<main><section class="section"><div class="container"><div class="alert alert--success"><div><span class="eyebrow">Order received</span><h1>Thank you, {{ order.customer_name }}</h1><p>Your order reference is <strong>{{ order.id }}</strong>.</p><p>Order status: <strong>{{ order.status }}</strong></p><h2>Order summary</h2><ul class="order-items">{% for item in order.items %}<li>{{ item.menu_item.name }} × {{ item.quantity }} <span>₹{{ item.line_total }}</span></li>{% endfor %}</ul><p class="summary-list__total">Total: ₹{{ order.total }}</p><a class="button" href="{% url 'myapp:restaurants' %}">Continue browsing</a></div></div></div></section></main>
+{% endblock %}
