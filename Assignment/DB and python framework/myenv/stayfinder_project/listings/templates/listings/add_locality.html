@@ -1,0 +1,12 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Owner tools</p>
+    <h1>Add New Locality</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Locality</button>
+    </form>
+</section>
+{% endblock %}

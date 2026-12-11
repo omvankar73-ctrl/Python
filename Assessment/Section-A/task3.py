@@ -4,12 +4,33 @@ performance_score field to a single class. What problem does method overriding s
 SeniorPartner's assign_order() must log the score to a file while DeliveryPartner's version does
 not?"""
 
-class DeliveryPartner:
-    def __init__(self,name,phoneno):
-        self.name=name
-        self.phoneno=phoneno
-        self.assign_orders=[]
+#using inheritance
 
-    def assign_order(self,order):
-        self.assign_orders.append(order)
+class DeliveryPartner:
+    def __init__(self, name, phone):
+        self.name = name
+        self.phone = phone
+        self.active_orders = []
+
+    def assign_order(self, order):
+        self.active_orders.append(order)
+        print("Order assigned:", order)
+
+
+class SeniorPartner(DeliveryPartner):
+    def __init__(self, name, phone, performance_score):
+        super().__init__(name, phone)
+        self.performance_score = performance_score
+
+    def assign_order(self, order):
+        self.active_orders.append(order)
+
+        with open("senior_log.txt", "a") as file:
+            file.write(
+                f"Order: {order}, Score: {self.performance_score}\n"
+            )
+
+        print("Order assigned to senior partner:", order)
+
+        
     

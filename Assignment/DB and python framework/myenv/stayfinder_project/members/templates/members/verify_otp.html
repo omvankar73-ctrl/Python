@@ -1,0 +1,14 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="auth-layout"><article class="auth-card">
+    <p class="eyebrow">Account recovery</p>
+    <h1>Verify OTP</h1>
+    <p class="auth-subtitle">Enter the six-digit code sent to your account.</p>
+    {% if error %}<p class="alert error" role="alert">{{ error }}</p>{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Verify OTP</button>
+    </form>
+</article></section>
+{% endblock %}

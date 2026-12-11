@@ -1,0 +1,20 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<div class="page-intro"><p class="eyebrow">StayFinder snapshot</p><h1>PG Statistics</h1><p>A quick overview of listings, rents and popular localities.</p></div>
+{% if rent_stats.total_pgs %}
+<div class="stats-grid">
+    <article class="stat-card"><span>Total PGs</span><strong>{{ rent_stats.total_pgs }}</strong></article>
+    <article class="stat-card"><span>Average monthly rent</span><strong>₹{{ rent_stats.average_rent|floatformat:0 }}</strong></article>
+    <article class="stat-card"><span>Minimum monthly rent</span><strong>₹{{ rent_stats.minimum_rent|floatformat:0 }}</strong></article>
+    <article class="stat-card"><span>Maximum monthly rent</span><strong>₹{{ rent_stats.maximum_rent|floatformat:0 }}</strong></article>
+</div>
+{% else %}
+<div class="empty-state"><p>No PG records are available yet, so rent statistics cannot be calculated.</p></div>
+{% endif %}
+<h2>PGs by locality</h2>
+{% if localities %}
+<ol class="locality-card">
+    {% for locality in localities %}<li>{{ locality.name }}, {{ locality.city }}: {{ locality.pg_count }} PG{{ locality.pg_count|pluralize }}</li>{% endfor %}
+</ol>
+{% else %}<p>No localities have been added yet.</p>{% endif %}
+{% endblock %}

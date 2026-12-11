@@ -1,0 +1,20 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% block content %}
+<div class="page-intro"><p class="eyebrow">Explore by area</p><h1>Localities</h1><p>Browse PGs grouped by their neighborhood.</p></div>
+{% for locality in localities %}
+<section class="locality-card">
+    <h2>{{ locality.name }}, {{ locality.city }}</h2>
+    {% if locality.pg_set.all %}
+    <ul>
+        {% for pg in locality.pg_set.all %}
+        <li>
+            <a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a> — ₹{{ pg.monthly_rent }}, {{ pg.available_beds }} beds
+            <br>{% include 'listings/partials/pg_image.html' with pg=pg image_class='pg-thumb' %}
+        </li>
+        {% empty %}<li>No PGs in this locality yet.</li>{% endfor %}
+    </ul>
+    {% else %}<p>No PGs in this locality yet.</p>{% endif %}
+</section>
+{% empty %}<div class="empty-state"><p>No localities have been added yet.</p></div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,31 @@
+<h2>StayFinder</h2>
+
+<h3>Hello {{ visitor_name }},</h3>
+
+<p>Your visit request has been received successfully.</p>
+
+<p><strong>Visit Date:</strong> {{ visit_date }}</p>
+
+<p><strong>Number of People:</strong> {{ people_count }}</p>
+
+<h3>Available PGs</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>PG Name</th>
+        <th>Monthly Rent</th>
+    </tr>
+
+    {% for pg in pgs %}
+    <tr>
+        <td>{{ pg.name }}</td>
+        <td>₹{{ pg.monthly_rent }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No PGs available.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Thank you for choosing StayFinder!</p>

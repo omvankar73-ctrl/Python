@@ -1,0 +1,27 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% block content %}
+<section class="dashboard-welcome">
+    <p class="eyebrow">Tenant dashboard</p>
+    <h1>Welcome, {{ user.username }}</h1>
+    <p>Explore available stays and manage your bookings from one place.</p>
+    <a class="button" href="{% url 'my_bookings' %}">View my bookings</a>
+</section>
+<h2>Available PGs</h2>
+{% if pgs %}
+<div class="pg-grid">
+    {% for pg in pgs %}
+    <article class="pg-card">
+        {% include 'listings/partials/pg_image.html' with pg=pg image_class='pg-card-image' %}
+        <div class="pg-card-body">
+            <h2>{{ pg.name }}</h2>
+            <p class="pg-locality">{{ pg.locality }}</p>
+            <div class="rent-value">₹{{ pg.monthly_rent }} <small>/ month</small></div>
+            <div class="pg-card-meta"><span class="availability-badge">{{ pg.available_beds }} beds available</span></div>
+            <a class="button" href="{% url 'pg_detail' pg.pk %}">View details</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}<div class="empty-state"><p>No PGs with available beds are listed right now.</p></div>{% endif %}
+{% endblock %}

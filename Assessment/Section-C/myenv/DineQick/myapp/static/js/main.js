@@ -49,5 +49,17 @@ function renderFooter() {
 
 document.addEventListener('DOMContentLoaded', () => {
 	renderNavbar();
+	const menu = document.querySelector('[data-menu]');
+	const toggle = document.querySelector('[data-menu-toggle]');
+	if (menu && toggle) {
+		toggle.addEventListener('click', () => {
+			const open = menu.classList.toggle('is-open');
+			toggle.setAttribute('aria-expanded', String(open));
+		});
+		menu.querySelectorAll('.navbar__link').forEach((link) => link.addEventListener('click', () => {
+			menu.classList.remove('is-open');
+			toggle.setAttribute('aria-expanded', 'false');
+		}));
+	}
 	renderFooter();
 });

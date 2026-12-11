@@ -1,0 +1,13 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Owner tools</p>
+    <h1>Edit {{ pg.name }}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save changes</button>
+    </form>
+    <a class="button button-secondary" href="{% url 'pg_detail' pg.pk %}">Cancel</a>
+</section>
+{% endblock %}

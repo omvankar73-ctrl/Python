@@ -1,0 +1,25 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<article class="booking-card">
+    <p class="eyebrow">Reservation summary</p>
+    <h1>Booking Details</h1>
+    {% if payment_message %}<p class="alert info" role="status">{{ payment_message }}</p>{% endif %}
+    <p><strong>Booking ID:</strong> {{ booking.pk }}</p>
+    <p><strong>PG:</strong> <a href="{% url 'pg_detail' booking.pg.pk %}">{{ booking.pg.name }}</a></p>
+    <p><strong>Token amount:</strong> <span class="rent-value">₹{{ booking.token_amount }}</span></p>
+    <p><strong>Status:</strong> <span class="status-badge status-{{ booking.status }}">{{ booking.get_status_display }}</span></p>
+    <p><strong>Created:</strong> {{ booking.created_at }}</p>
+
+    {% if booking.status == 'pending' %}
+    <p>Payment pending. Complete checkout to confirm your booking.</p>
+    <form method="post" action="{% url 'create_checkout' booking.pk %}">
+        {% csrf_token %}
+        <button type="submit">Pay Now</button>
+    </form>
+    {% elif booking.status == 'paid' %}
+    <p class="alert success">Payment successful. Your booking is confirmed.</p>
+    {% elif booking.status == 'failed' %}
+    <p class="alert error">Payment failed. Contact the PG owner if you completed a payment.</p>
+    {% endif %}
+</article>
+{% endblock %}

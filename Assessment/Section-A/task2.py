@@ -12,5 +12,13 @@ dishes=[dish for restaurant,menu in sales.items()
         if "Mumbai" in restaurant
         for dish in menu]
 print(dishes)
-"""Nested list comprehension is preferred when you need a flat list in a compact single-line
- expression. It avoids explicitly creating an empty list and calling append() repeatedly."""
+
+#passing directly to another function
+def display_dishes(dishes):
+    print(dishes)
+
+display_dishes([
+    dish for restaurant, menu in sales.items()
+    if "Mumbai" in restaurant
+    for dish in menu.keys()
+])

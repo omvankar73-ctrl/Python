@@ -1,0 +1,34 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<div class="page-intro">
+    <p class="eyebrow">Around your location</p>
+    <h1>Nearby PGs</h1>
+    <p>Choose a starting point and radius to find nearby accommodation.</p>
+</div>
+<form class="filter-form" method="get" action="{% url 'nearby_pgs' %}">
+    <div><label for="lat">Latitude</label><input id="lat" type="number" step="any" name="lat" value="{{ lat }}"></div>
+    <div><label for="lng">Longitude</label><input id="lng" type="number" step="any" name="lng" value="{{ lng }}"></div>
+    <div><label for="radius_km">Radius (km)</label><input id="radius_km" type="number" min="0" step="any" name="radius_km" value="{{ radius_km }}"></div>
+    <button type="submit">Find nearby PGs</button>
+</form>
+
+{% if error %}
+<p class="alert error" role="alert">{{ error }}</p>
+{% elif pgs %}
+<div class="pg-grid">
+    {% for pg in pgs %}
+    <article class="pg-card">
+        {% include 'listings/partials/pg_image.html' with pg=pg image_class='pg-card-image' %}
+        <div class="pg-card-body">
+            <h2>{{ pg.name }}</h2>
+            <p class="pg-locality">{{ pg.locality }}</p>
+            <div class="pg-card-meta"><span class="availability-badge">{{ pg.distance_km|floatformat:1 }} km away</span></div>
+            <a class="button" href="{% url 'pg_detail' pg.pk %}">View details</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><h2>No PGs in this radius</h2><p>No PGs found within this radius.</p></div>
+{% endif %}
+{% endblock %}

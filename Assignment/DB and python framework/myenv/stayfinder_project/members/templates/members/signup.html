@@ -1,0 +1,14 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="auth-layout"><article class="auth-card">
+    <p class="eyebrow">Get started</p>
+    <h1>Create your account</h1>
+    <p class="auth-subtitle">Join StayFinder to find a place or manage your PG listing.</p>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sign Up</button>
+    </form>
+    <div class="auth-links"><a href="{% url 'login' %}">Already have an account? Login</a></div>
+</article></section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="dashboard-welcome">
+    <p class="eyebrow">Owner dashboard</p>
+    <h1>Welcome, {{ user.username }}</h1>
+    <p>Manage your PG details and keep availability up to date.</p>
+    <p>Total available beds across your PGs: <strong>{{ total_beds }}</strong></p>
+    <a class="button" href="{% url 'add_pg' %}">Add a PG</a>
+</section>
+<h2>Your PGs</h2>
+{% if pgs %}
+<div class="table-wrap"><table>
+    <thead><tr><th>PG</th><th>Locality</th><th>Monthly rent</th><th>Available beds</th><th>Photo</th><th>Manage</th></tr></thead>
+    <tbody>
+    {% for pg in pgs %}
+    <tr>
+        <td><a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a></td>
+        <td>{{ pg.locality }}</td><td>₹{{ pg.monthly_rent }}</td><td>{{ pg.available_beds }}</td>
+        <td>{% include 'listings/partials/pg_image.html' with pg=pg image_class='pg-thumb' %}</td>
+        <td><a href="{% url 'edit_pg' pg.pk %}">Edit</a> · <a href="{% url 'delete_pg' pg.pk %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% else %}<div class="empty-state"><p>You do not own any PG records yet.</p></div>{% endif %}
+{% endblock %}

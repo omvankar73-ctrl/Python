@@ -1,0 +1,24 @@
+{% load static %}
+{% if pg.photo %}
+<img class="{{ image_class }}" src="{{ pg.photo.url }}" alt="{{ pg.name }} accommodation" loading="lazy">
+{% elif pg.pk|divisibleby:'13' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/bathroom-modern.jpg' %}" alt="{{ pg.name }} accommodation bathroom" loading="lazy">
+{% elif pg.pk|divisibleby:'11' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/study-room.jpg' %}" alt="{{ pg.name }} study area" loading="lazy">
+{% elif pg.pk|divisibleby:'19' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/bedroom-warm.jpg' %}" alt="{{ pg.name }} warm furnished bedroom" loading="lazy">
+{% elif pg.pk|divisibleby:'17' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/kitchen-student-home.jpg' %}" alt="{{ pg.name }} shared kitchen" loading="lazy">
+{% elif pg.pk|divisibleby:'7' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/hostel-dorm.jpg' %}" alt="{{ pg.name }} shared hostel room" loading="lazy">
+{% elif pg.pk|divisibleby:'5' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/kitchen-modern.jpg' %}" alt="{{ pg.name }} accommodation kitchen" loading="lazy">
+{% elif pg.pk|divisibleby:'4' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/bedroom-bright.jpg' %}" alt="{{ pg.name }} bright bedroom" loading="lazy">
+{% elif pg.pk|divisibleby:'3' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/shared-bunk-room.jpg' %}" alt="{{ pg.name }} shared bedroom" loading="lazy">
+{% elif pg.pk|divisibleby:'2' %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/living-room.jpg' %}" alt="{{ pg.name }} common living area" loading="lazy">
+{% else %}
+<img class="{{ image_class }}" src="{% static 'listings/images/pg/bedroom-window.jpg' %}" alt="{{ pg.name }} bedroom" loading="lazy">
+{% endif %}

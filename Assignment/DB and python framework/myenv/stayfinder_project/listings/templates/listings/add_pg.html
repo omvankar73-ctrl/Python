@@ -1,0 +1,13 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Owner tools</p>
+    <h1>Add New PG</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save PG</button>
+    </form>
+    <a class="button button-secondary" href="{% url 'add_locality' %}">Add New Locality</a>
+</section>
+{% endblock %}

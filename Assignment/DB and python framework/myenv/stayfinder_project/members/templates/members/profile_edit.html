@@ -1,0 +1,16 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Your account</p>
+    <h1>Edit profile</h1>
+    {% if profile.photo %}<p>Current photo:</p><img class="avatar" src="{{ profile.photo.url }}" alt="Profile photo">{% endif %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <p>{{ field.label_tag }} {{ field }} {{ field.errors }}{% if field.help_text %}<span class="help-text">{{ field.help_text }}</span>{% endif %}</p>
+        {% endfor %}
+        <button type="submit">Save profile</button>
+    </form>
+</section>
+{% endblock %}

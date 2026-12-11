@@ -1,0 +1,13 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+{% block content %}
+<article class="detail-card">
+    <p class="eyebrow">StayFinder accommodation</p>
+    <h1>{{ pg.name }}</h1>
+    <p><strong>Location:</strong> {{ pg.location }}</p>
+    <p><strong>Monthly rent:</strong> <span class="rent-value">₹{{ pg.rent }}</span></p>
+    <button id="yearlyBtn" data-rent="{{ pg.rent }}">Show yearly rent</button>
+    <p id="result" role="status"></p>
+    <script src="{% static 'listings/js/yearly_rent.js' %}" defer></script>
+</article>
+{% endblock %}

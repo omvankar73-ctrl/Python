@@ -1,0 +1,13 @@
+{% extends 'listings/base.html' %}
+{% block content %}
+<section class="confirm-card">
+    <p class="eyebrow">Owner tools</p>
+    <h1>Delete PG</h1>
+    <p>Are you sure you want to delete <strong>{{ pg.name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="button-danger" type="submit">Confirm Delete</button>
+    </form>
+    <a class="button button-secondary" href="{% url 'pg_detail' pg.pk %}">Cancel</a>
+</section>
+{% endblock %}
