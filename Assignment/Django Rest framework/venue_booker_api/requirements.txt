@@ -1,0 +1,8 @@
+Django==6.1.4
+djangorestframework==3.18.3
+requests==2.34.2
+twilio==9.14.0
+fastapi==0.166.0
+pydantic==2.12.5
+uvicorn==0.56.0
+python-dotenv==1.2.4

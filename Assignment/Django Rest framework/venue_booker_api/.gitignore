@@ -1,0 +1,19 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+myenv/
+venv/
+.venv/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+local_secrets.py
+
+# Local databases and generated files
+*.sqlite3
+*.sqlite
+*.db
+*.log
+staticfiles/
